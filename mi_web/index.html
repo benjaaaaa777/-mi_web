@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Para Ti 💖</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <!-- Corazones decorativos -->
+    <div class="hearts-container">
+        <img src="hearts/heart1.png" class="heart h1">
+        <img src="hearts/heart2.png" class="heart h2">
+        <img src="hearts/heart3.png" class="heart h3">
+        <img src="hearts/heart1.png" class="heart h4">
+        <img src="hearts/heart2.png" class="heart h5">
+    </div>
+
+    <!-- PANTALLA 1: LOGIN -->
+    <div class="login-box" id="loginBox">
+        <h2>💗 Ingresa la fecha en que nos hicimos novios 💗</h2>
+
+        <form id="fechaForm">
+            <label for="fecha">Fecha:</label>
+            <input type="date" id="fecha" name="fecha">
+
+            <p id="errorMsg" class="error-msg"></p>
+
+            <button type="submit">Continuar</button>
+        </form>
+    </div>
+
+    <!-- PANTALLA 2: MENSAJE ROMÁNTICO (OCULTA AL INICIO) -->
+    <div class="mensaje-box" id="mensajeBox" style="display:none;">
+        <h2 id="mensajePersonal"></h2>
+
+        <button id="btnComenzar" class="btn-comenzar" style="display:none;">
+            Comenzar 💖
+        </button>
+    </div>
+
+    <!-- PANTALLA 3: LISTA DE OPCIONES -->
+    <div class="opciones-box" id="opcionesBox" style="display:none;">
+        <h2>Elige una opción 💗</h2>
+
+        <button class="opcion">Carta para ti</button>
+        <button class="opcion">Cosas que me gustan de ti</button>
+        <button class="opcion">Imágenes nuestras</button>
+        <button class="opcion">Canciones</button>
+        <button class="opcion">Poemas para ti</button>
+        <button class="opcion">Momentos bonitos</button>
+        <button class="opcion">Tesoro escondido</button>
+    </div>
+
+    <!-- PANTALLA 4: IMÁGENES NUESTRAS -->
+    <div class="imagenes-box" id="imagenesBox" style="display:none;">
+        <h2 id="mensajeImagenes"></h2>
+
+        <div class="galeria">
+            <!-- Aquí colocarás tus fotos -->
+            <img src="imagenes/foto1.jpeg" class="foto-galeria">
+            <img src="imagenes/foto2.jpeg" class="foto-galeria">
+            <img src="imagenes/foto3.jpeg" class="foto-galeria">
+            <img src="imagenes/foto4.jpeg" class="foto-galeria">
+        </div>
+        <button id="btnRegresarImagenes" class="btn-regresar">Regresar</button>
+    </div>
+
+    <!-- PANTALLA 5: CANCIONES -->
+    <div class="canciones-box" id="cancionesBox" style="display:none;">
+
+        <h2 id="mensajeCanciones"></h2>
+
+        <div class="lista-canciones">
+
+            <div class="cancion">Sabes – Reik</div>
+            <div class="cancion">Por Primera Vez – Camilo</div>
+            <div class="cancion">Amorcito Corazón – Pedro Infante</div>
+            <div class="cancion">Favorito – Camilo</div>
+            <div class="cancion">Un Año – Sebastián Yatra</div>
+            <div class="cancion">Te Daré – Rafa Vicente</div>
+            <div class="cancion">Princesa – Río Roma</div>
+            <div class="cancion">Que Me Alcance la Vida – Río Roma</div>
+            <div class="cancion">De Janeiro a Janeiro – Roberta Campos</div>
+            <div class="cancion">Viernes 13 – Marcos Menchaca</div>
+            <div class="cancion">Yo Quisiera – Reik</div>
+            <div class="cancion">Contigo – Río Roma</div>
+
+        </div>
+
+        <button id="btnRegresarCanciones" class="btn-regresar">Regresar</button>
+
+    </div>
+
+    <!-- PANTALLA 6: COSAS QUE ME GUSTAN DE TI -->
+    <div class="gustos-box" id="gustosBox" style="display:none;">
+
+        <h2 id="mensajeGustos"></h2>
+
+        <div class="lista-gustos">
+
+            <div class="gusto">Tu sonrisa</div>
+            <div class="gusto">Tus ojos</div>
+            <div class="gusto">Tu forma de ser</div>
+            <div class="gusto">Tus sentimientos</div>
+
+            <div class="gusto">Tus labios</div>
+            <div class="gusto">Tu ternura</div>
+            <div class="gusto">Tu carita</div>
+            <div class="gusto">Tu cabello</div>
+
+            <div class="gusto">Tu alegría</div>
+            <div class="gusto">Tus celos</div>
+            <div class="gusto">Tu cuerpo</div>
+            <div class="gusto">La forma en que me apoyas</div>
+
+            <div class="gusto">La forma en que eres</div>
+            <div class="gusto">Tus manitos</div>
+            <div class="gusto">Tus piecitos</div>
+            <div class="gusto">Todo</div>
+
+        </div>
+
+        <button id="btnRegresarGustos" class="btn-regresar">Regresar</button>
+
+    </div>
+
+    <!-- PANTALLA 7: TESORO ESCONDIDO -->
+    <div class="tesoro-box" id="tesoroBox" style="display:none;">
+
+        <h2 class="tesoro-titulo">
+            Uno de estos cofres guarda algo muy especial… ¿podrás encontrarlo?
+        </h2>
+
+        <div class="cofres-container">
+            <div class="cofre" data-id="1">💼</div>
+            <div class="cofre" data-id="2">💼</div>
+            <div class="cofre" data-id="3">💼</div>
+            <div class="cofre" data-id="4">💼</div>
+            <div class="cofre" data-id="5">💼</div>
+        </div>
+
+        <div id="tesoroResultado" class="tesoro-resultado"></div>
+
+        <button id="btnRegresarTesoro" class="btn-regresar">Regresar</button>
+
+    </div>
+
+    <!-- PANTALLA 8: MOMENTOS BONITOS -->
+    <div class="momentos-box" id="momentosBox" style="display:none;">
+
+        <h2 id="mensajeMomentos"></h2>
+
+        <div class="lista-momentos">
+
+            <div class="momento">La primera vez que te hable</div>
+            <div class="momento">Cuando nos hicimos novios</div>
+            <div class="momento">Nuestro primer beso</div>
+            <div class="momento">Todas las salidas</div>
+            <div class="momento">Cuando volvimos a hablar y sentir de nuevo</div>
+            <div class="momento">Todos los momentos son bonitos contigo</div>
+
+        </div>
+
+        <button id="btnRegresarMomentos" class="btn-regresar">Regresar</button>
+
+    </div>
+
+    <!-- PANTALLA 9: POEMAS -->
+    <div class="poemas-box" id="poemasBox" style="display:none;">
+
+        <h2 id="mensajePoemas"></h2>
+
+        <div class="lista-poemas">
+
+            <div class="poema">
+                A veces te miro en silencio,<br>
+                como quien admira el sol sin tocarlo.<br>
+                No porque no quiera acercarme,<br>
+                sino porque temería arruinar lo más hermoso.
+            </div>
+
+            <div class="poema">
+                Si el amor tuviera nombre,<br>
+                llevaría el tuyo, sin dudarlo.<br>
+                Porque desde que te conozco,<br>
+                hasta el tiempo me parece más amable.
+            </div>
+
+            <div class="poema">
+                Eres mi calma en días de tormenta,<br>
+                mi sonrisa sin razón,<br>
+                mi poema favorito,<br>
+                el capítulo que nunca quiero cerrar.
+            </div>
+
+        </div>
+
+        <button id="btnRegresarPoemas" class="btn-regresar">Regresar</button>
+
+    </div>
+
+    <!-- PANTALLA 10: CARTA PARA TI -->
+    <div class="carta-box" id="cartaBox" style="display:none;">
+
+        <h2>Carta para ti 💌</h2>
+
+        <textarea id="cartaTexto" class="carta-textarea" placeholder="Mira Wendy la verdad te amo demasiado, quiero disculparme por todo y no se si sea la forma de hacerlo, creo que me equivoque de muchas maneras y no se puede retroceder para hacer las cosas realmente diferentes, lo unico que se es que quiero seguir luchando por esta relacion, yo se que no pasamos por tanto para que todo quede ahi y sin mas, tu me amas y yo te amo, lo se porque si no me amaras no me tendrias desbloqueado, no me dirias oye y demas, se del amor que ambos sentimos y se por eso que no merece acabar, la verdad en todas las formas te elegiria a ti 1000 veces antes que tener que conocer y querer estar con otra persona, solo quiero estar contigo y con nadie mas, solo quiero sentirte a ti, por favor piensa las cosas, no sabes cuanto te extraño a cada instante y a cada minuto, TE AMOOOOOOOOO mucho. Por favor volvamos a tener eso bonito. Talvez darnos esa ultima, ultima oportunidad, se que ya dimos bastante, pero y si esta es la ultima oportunidad que neta funcione."></textarea>
+
+        <button id="btnRegresarCarta" class="btn-regresar">Regresar</button>
+
+    </div>
+
+<script>
+    const form = document.getElementById("fechaForm");
+    const errorMsg = document.getElementById("errorMsg");
+    const loginBox = document.getElementById("loginBox");
+    const mensajeBox = document.getElementById("mensajeBox");
+    const mensajePersonal = document.getElementById("mensajePersonal");
+    const btnComenzar = document.getElementById("btnComenzar");
+    const opcionesBox = document.getElementById("opcionesBox");
+    const btnRegresarImagenes = document.getElementById("btnRegresarImagenes");
+    const cancionesBox = document.getElementById("cancionesBox");
+    const btnRegresarCanciones = document.getElementById("btnRegresarCanciones");
+    const mensajeCanciones = document.getElementById("mensajeCanciones");
+    const gustosBox = document.getElementById("gustosBox");
+    const mensajeGustos = document.getElementById("mensajeGustos");
+    const btnRegresarGustos = document.getElementById("btnRegresarGustos");
+    const tesoroBox = document.getElementById("tesoroBox");
+    const btnRegresarTesoro = document.getElementById("btnRegresarTesoro");
+    const tesoroResultado = document.getElementById("tesoroResultado");
+    const cofres = document.querySelectorAll(".cofre");
+    const momentosBox = document.getElementById("momentosBox");
+    const mensajeMomentos = document.getElementById("mensajeMomentos");
+    const btnRegresarMomentos = document.getElementById("btnRegresarMomentos");
+    const poemasBox = document.getElementById("poemasBox");
+    const mensajePoemas = document.getElementById("mensajePoemas");
+    const btnRegresarPoemas = document.getElementById("btnRegresarPoemas");
+    const cartaBox = document.getElementById("cartaBox");
+    const papasBox = document.getElementById("papasBox");
+
+    const btnRegresarCarta = document.getElementById("btnRegresarCarta");
+    const btnRegresarPapas = document.getElementById("btnRegresarPapas");
+
+
+    // NUEVAS VARIABLES NECESARIAS PARA LA PANTALLA DE IMÁGENES
+    const imagenesBox = document.getElementById("imagenesBox");
+    const mensajeImagenes = document.getElementById("mensajeImagenes");
+
+    form.addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        const fechaIngresada = document.getElementById("fecha").value;
+        const fechaCorrecta = "2022-06-08";
+
+        if (fechaIngresada === fechaCorrecta) {
+            // Ocultar login y mostrar mensaje
+            loginBox.style.display = "none";
+            mensajeBox.style.display = "block";
+
+            // AQUÍ ESCRIBES TU MENSAJE BONITO ❤️
+            mensajePersonal.innerHTML =
+                "Se que no quieres hablarme, pero se que tampoco quieres que este amor se muera, yo no quiero que algo tan bonito termine, lee todo bien por favor.<br><br>";
+
+            // Esperar 4 segundos para mostrar botón
+            setTimeout(() => {
+                btnComenzar.style.display = "inline-block";
+            }, 4000);
+
+        } else {
+            errorMsg.innerHTML = "¿No te acuerdas cuando nos hicimos novios? 😢";
+        }
+    });
+
+    // Click en Comenzar → ir a pantalla 3 (menú)
+    btnComenzar.addEventListener("click", function() {
+        mensajeBox.style.display = "none";
+        opcionesBox.style.display = "block";
+    });
+
+    // Capturar todos los botones de opciones
+    const botonesOpciones = document.querySelectorAll(".opcion");
+
+    // Asignar funciones por nombre del botón
+    botonesOpciones.forEach(boton => {
+        boton.addEventListener("click", () => {
+            const texto = boton.innerText.toLowerCase();
+
+            // ✔ Ir a pantalla de imágenes
+            if (texto.includes("imágenes")) {
+                opcionesBox.style.display = "none";
+                imagenesBox.style.display = "block";
+
+                // AQUÍ ESCRIBES TU MENSAJE PARA ELLA ANTES DE LAS FOTOS ❤️
+                mensajeImagenes.innerHTML =
+                    "Te acuerdas que siempre fuimos felices estando juntos, solo eramos nosotros y nada más importaba 💕";
+            }
+
+            if (texto.includes("canciones")) {
+                opcionesBox.style.display = "none";
+                cancionesBox.style.display = "block";
+
+                mensajeCanciones.innerHTML =
+                    "Estas son solo algunas de las canciones que me recuerdan a ti. Si existiera espacio infinito, pondría todas. 💕";
+            }
+
+            if (texto.includes("gustan de ti")) {
+                opcionesBox.style.display = "none";
+                gustosBox.style.display = "block";
+
+                mensajeGustos.innerHTML =
+                    "Sinceramente me gusta todo de ti, absolutamente todo me encanta. 💖";
+            }
+
+            if (texto.includes("pregunta final") || texto.includes("tesoro")) {
+                opcionesBox.style.display = "none";
+                tesoroBox.style.display = "block";
+                tesoroResultado.innerHTML = "";
+            }
+
+            if (texto.includes("momentos bonitos")) {
+                opcionesBox.style.display = "none";
+                momentosBox.style.display = "block";
+
+                mensajeMomentos.innerHTML =
+                    "Cada momento contigo, incluso de cinco minutos, fue bonito porque tú estabas ahí. 💖";
+            }
+
+            if (texto.includes("poemas")) {
+                opcionesBox.style.display = "none";
+                poemasBox.style.display = "block";
+
+                mensajePoemas.innerHTML =
+                    "Tres pequeños poemas que nacen de lo que tú me haces sentir. 💗";
+            }
+
+            // Carta para ti
+            if (texto.includes("carta para ti")) {
+                opcionesBox.style.display = "none";
+                cartaBox.style.display = "block";
+            }
+
+            // Esto es para tus papás
+            if (texto.includes("tus papas") || texto.includes("tus papás")) {
+                opcionesBox.style.display = "none";
+                papasBox.style.display = "block";
+            }
+
+        });
+    });
+
+    let cofreGanador = Math.floor(Math.random() * 5) + 1;
+
+    cofres.forEach(cofre => {
+        cofre.addEventListener("click", () => {
+            const elegido = parseInt(cofre.getAttribute("data-id"));
+
+            tesoroResultado.innerHTML = ""; // Limpia antes
+
+            if (elegido === cofreGanador) {
+                tesoroResultado.className = "tesoro-resultado tesoro-ganado";
+                tesoroResultado.innerHTML = `
+                    🎉 <strong>¡Encontraste el tesoro!</strong> 🎉<br><br>
+                    El verdadero tesoro eres tú, Wendy.<br>
+                    Tu luz, tu dulzura, tu forma tan especial de existir…<br><br>
+                    No hay nada más valioso que tenerte en mi vida. ❤️
+                `;
+            } else {
+                tesoroResultado.className = "tesoro-resultado";
+                tesoroResultado.innerHTML = `
+                    Este no es el tesoro…<br>
+                    Pero aun así quería recordarte que te amo 💗<br>
+                    ¡Sigue intentando!
+                `;
+            }
+        });
+    });
+
+
+    btnRegresarImagenes.addEventListener("click", function() {
+        imagenesBox.style.display = "none";
+        opcionesBox.style.display = "block";
+    });
+
+    btnRegresarCanciones.addEventListener("click", function() {
+        cancionesBox.style.display = "none";
+        opcionesBox.style.display = "block";
+    });
+
+    btnRegresarGustos.addEventListener("click", function() {
+        gustosBox.style.display = "none";
+        opcionesBox.style.display = "block";
+    });
+
+    btnRegresarTesoro.addEventListener("click", () => {
+        tesoroBox.style.display = "none";
+        opcionesBox.style.display = "block";
+    });
+
+    btnRegresarMomentos.addEventListener("click", () => {
+        momentosBox.style.display = "none";
+        opcionesBox.style.display = "block";
+    });
+
+    btnRegresarPoemas.addEventListener("click", () => {
+        poemasBox.style.display = "none";
+        opcionesBox.style.display = "block";
+    });
+
+    // Regresar desde Carta
+    btnRegresarCarta.addEventListener("click", () => {
+        cartaBox.style.display = "none";
+        opcionesBox.style.display = "block";
+    });
+
+    // Regresar desde Papás
+    btnRegresarPapas.addEventListener("click", () => {
+        papasBox.style.display = "none";
+        opcionesBox.style.display = "block";
+    });
+
+</script>
+</body>
+</html>

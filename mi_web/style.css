@@ -1,0 +1,464 @@
+body {
+    margin: 0;
+    padding: 0;
+    background: #FFF0F6;
+    font-family: "Poppins", sans-serif;
+    overflow-x: hidden; /* ← evita scroll horizontal */
+    overflow-y: auto;   /* ← permite scroll vertical */
+}
+
+/* Caja del login */
+.login-box {
+    width: 350px;
+    background: white;
+    padding: 30px;
+    margin: 120px auto;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(255, 0, 127, 0.2);
+    position: relative;
+    z-index: 10; /* <-- ESTO LO TRAE AL FRENTE */
+}
+
+.login-box h2 {
+    margin-bottom: 20px;
+    color: #d63385;
+    font-weight: 600;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+input[type="date"] {
+    width: 90%;
+    padding: 10px;
+    border: 2px solid #ffa3c3;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    font-size: 16px;
+}
+
+button {
+    background: #ff5fa2;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 12px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ff2d8f;
+}
+
+/* Corazones decorativos */
+.hearts-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.heart {
+    position: absolute;
+    width: 40px;
+    opacity: 0.6;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Posiciones aleatorias (puedes moverlas como quieras) */
+.h1 { top: 10%; left: 15%; }
+.h2 { top: 30%; left: 80%; }
+.h3 { top: 60%; left: 10%; }
+.h4 { top: 80%; left: 70%; }
+.h5 { top: 50%; left: 40%; }
+
+/* Mensaje de error */
+.error-msg {
+    color: #ff2d8f;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+/* Segunda pantalla */
+.mensaje-box {
+    width: 80%;
+    max-width: 600px;
+    background: white;
+    padding: 40px;
+    margin: 120px auto;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(255, 0, 127, 0.2);
+    position: relative;
+    z-index: 10;
+}
+
+.mensaje-box h2 {
+    color: #d63385;
+    font-size: 26px;
+    font-weight: 600;
+}
+
+.btn-comenzar {
+    background: #ff5fa2;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 12px;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: 0.3s;
+}
+
+.btn-comenzar:hover {
+    background: #ff2d8f;
+}
+
+/* Caja de opciones */
+.opciones-box {
+    width: 90%;
+    max-width: 500px;
+    margin: 80px auto;
+    background: white;
+    padding: 35px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(255, 0, 127, 0.2);
+    position: relative;
+    z-index: 10;
+}
+
+.opciones-box h2 {
+    margin-bottom: 20px;
+    color: #d63385;
+}
+
+/* Botones de opciones */
+.opcion {
+    width: 100%;
+    background: #ffd2e8;
+    border: none;
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 12px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: 600;
+}
+
+.opcion:hover {
+    background: #ffaccf;
+}
+
+.imagenes-box {
+    width: 90%;
+    max-width: 600px;
+    margin: 60px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(255, 0, 127, 0.2);
+    position: relative;
+    z-index: 10;
+}
+
+.imagenes-box h2 {
+    margin-bottom: 20px;
+    color: #d63385;
+    font-size: 20px;
+}
+
+/* Contenedor de galería */
+.galeria {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+/* Estilos de cada foto */
+.foto-galeria {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 5px 10px rgba(255, 0, 127, 0.2);
+    opacity: 0;
+    transform: scale(0.8);
+    animation: aparecer 0.6s forwards;
+}
+
+/* Animación suave de aparición */
+@keyframes aparecer {
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.btn-regresar {
+    background: #ff5fa2;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 12px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: 0.3s;
+}
+
+.btn-regresar:hover {
+    background: #ff2d8f;
+}
+
+.canciones-box {
+    width: 90%;
+    max-width: 600px;
+    margin: 60px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(255, 0, 127, 0.2);
+    position: relative;
+    z-index: 10;
+}
+
+.canciones-box h2 {
+    margin-bottom: 20px;
+    color: #d63385;
+    font-size: 20px;
+}
+
+.lista-canciones {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.cancion {
+    background: #ffe0ef;
+    padding: 14px;
+    border-radius: 15px;
+    font-size: 17px;
+    font-weight: 600;
+    color: #613b97; /* tono púrpura suave */
+    box-shadow: 0 3px 8px rgba(255, 0, 127, 0.15);
+    animation: aparecer 0.5s ease-in-out;
+}
+
+.gustos-box {
+    width: 90%;
+    max-width: 900px;
+    margin: 60px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(255, 0, 127, 0.2);
+    position: relative;
+    z-index: 10;
+}
+
+.gustos-box h2 {
+    margin-bottom: 25px;
+    color: #d63385;
+    font-size: 20px;
+}
+
+.lista-gustos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 18px;
+}
+
+.gusto {
+    background: #ffe0ef;
+    padding: 18px;
+    border-radius: 15px;
+    font-size: 17px;
+    font-weight: 600;
+    color: #d12b7f;
+    text-align: center;
+    box-shadow: 0 3px 8px rgba(255, 0, 127, 0.15);
+    animation: aparecer 0.5s ease-in-out;
+}
+
+.tesoro-box {
+    width: 90%;
+    max-width: 700px;
+    margin: 60px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(255, 0, 127, 0.2);
+    position: relative;
+    z-index: 10;
+}
+
+.tesoro-titulo {
+    color: #6e39a8;
+    margin-bottom: 25px;
+    font-size: 20px;
+}
+
+.cofres-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.cofre {
+    font-size: 50px;
+    cursor: pointer;
+    transition: transform .3s;
+}
+
+.cofre:hover {
+    transform: scale(1.2);
+}
+
+.tesoro-resultado {
+    margin-top: 20px;
+    padding: 20px;
+    font-size: 18px;
+    color: #6e39a8;
+}
+
+/* Caja especial cuando encuentra el tesoro */
+.tesoro-ganado {
+    border: 2px solid #ff4f9a;
+    border-radius: 15px;
+    box-shadow: 0 0 15px rgba(255, 0, 127, 0.3);
+    padding: 25px;
+    margin-top: 20px;
+    background: #ffe6f2;
+}
+
+.momentos-box {
+    width: 90%;
+    max-width: 700px;
+    margin: 60px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(255, 0, 127, 0.2);
+    position: relative;
+    z-index: 10;
+}
+
+.momentos-box h2 {
+    margin-bottom: 25px;
+    color: #d63385;
+    font-size: 20px;
+}
+
+.lista-momentos {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.momento {
+    background: #ffe0ef;
+    padding: 16px;
+    border-radius: 15px;
+    font-size: 17px;
+    font-weight: 600;
+    color: #b5267d;
+    box-shadow: 0 3px 8px rgba(255, 0, 127, 0.15);
+    animation: aparecer .5s ease-in-out;
+}
+
+.poemas-box {
+    width: 90%;
+    max-width: 850px;
+    margin: 60px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(255, 0, 127, 0.2);
+    position: relative;
+    z-index: 10;
+}
+
+.poemas-box h2 {
+    margin-bottom: 25px;
+    color: #d63385;
+    font-size: 20px;
+}
+
+.lista-poemas {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.poema {
+    padding: 25px;
+    background: #fff;
+    border-radius: 20px;
+    border: 2px dashed #ff8ac0;
+    font-size: 18px;
+    font-style: italic;
+    line-height: 1.6;
+    color: #6d3f75;
+    box-shadow: 0 0 12px rgba(255, 0, 127, 0.15);
+    animation: aparecer .5s ease-in-out;
+}
+
+.carta-box,
+.papas-box {
+    width: 90%;
+    max-width: 900px;
+    margin: 60px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(255, 0, 127, 0.2);
+    position: relative;
+    z-index: 10;
+}
+
+.carta-box h2,
+.papas-box h2 {
+    margin-bottom: 20px;
+    color: #d63385;
+    font-size: 22px;
+}
+
+.carta-textarea {
+    width: 95%;
+    height: 350px;
+    padding: 20px;
+    resize: vertical;
+    border-radius: 15px;
+    border: 2px solid #ff9fc3;
+    outline: none;
+    font-size: 17px;
+    line-height: 1.6;
+    color: #6a3a80;
+    background: #fff6fb;
+    box-shadow: inset 0 0 8px rgba(255, 0, 127, 0.15);
+}
+
+.carta-textarea:focus {
+    border-color: #ff5fa2;
+    box-shadow: 0 0 8px rgba(255, 0, 127, 0.3);
+}
